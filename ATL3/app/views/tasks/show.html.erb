@@ -1,0 +1,28 @@
+<div class="header">Task Details</div>
+
+<p class="notice"><%= notice %></p>
+
+<div class="form-box">
+
+  <div class="task-box">
+    <b>Title:</b>
+    <%= @task.title %>
+  </div>
+
+  <div class="task-box">
+    <b>Status:</b>
+    <%= @task.completed ? "Completed" : "Pending" %>
+  </div>
+
+  <div class="center">
+    <%= link_to "Edit", edit_task_path(@task), class:"btn" %>
+
+    <%= link_to "Back", tasks_path, class:"btn" %>
+
+    <%= link_to "Delete",
+    @task,
+    method: :delete,
+    data: { confirm: "Are you sure?" },
+    class:"btn" %>
+  </div>
+</div>
